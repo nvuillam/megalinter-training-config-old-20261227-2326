@@ -1,0 +1,30 @@
+# Shared MegaLinter settings of the Patchwork repositories.
+# A repository uses them with "EXTENDS" in its .mega-linter.yml, and keeps there only what is specific to it.
+---
+MEGALINTER_VERSION: beta
+
+# all, none, or list of linter keys
+APPLY_FIXES: all
+
+# Linters left out of MegaLinter, each with its reason
+DISABLE_LINTERS:
+  # Slow, and Trivy (REPOSITORY_TRIVY) and OSV-Scanner (REPOSITORY_OSV_SCANNER) find the same vulnerabilities
+  - REPOSITORY_GRYPE
+  # These download plugins or schemas from a website (GitHub for tflint, SchemaStore for v8r): they fail when that website does
+  - TERRAFORM_TFLINT
+  - JSON_V8R
+  - YAML_V8R
+  # Downloads the schemas of the Kubernetes resources from raw.githubusercontent.com: it fails when that website does
+  - KUBERNETES_KUBECONFORM
+
+SHOW_ELAPSED_TIME: true
+
+# Produces the SARIF report that the workflow sends to the Security tab of the repository (Code scanning)
+SARIF_REPORTER: true
+
+# lychee checks external websites: its count changes without any code change, it reports without blocking
+DISABLE_ERRORS_LINTERS:
+  - SPELL_LYCHEE
+
+# Faster: no linter holds the CI for more than 3 minutes
+LINTER_TIMEOUT_SECONDS: 180

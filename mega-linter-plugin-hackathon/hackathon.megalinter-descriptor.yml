@@ -1,0 +1,51 @@
+---
+descriptor_id: HACKATHON
+descriptor_type: other
+file_extensions:
+  - ".py"
+  - ".js"
+  - ".ts"
+  - ".go"
+  - ".sh"
+  - ".md"
+  - ".yml"
+  - ".yaml"
+  - ".json"
+  - ".txt"
+linters:
+  - linter_name: grep
+    name: HACKATHON_GREP
+    linter_url: https://github.com/nvuillam/megalinter-training-config
+    linter_text: Reports each line that contains HACKATHON-TODO, with grep
+    linter_spdx_license: GPL-3.0-or-later
+    linter_speed: 5
+    cli_lint_mode: list_of_files
+    supported_cli_lint_modes:
+      - list_of_files
+    cli_executable: bash
+    # grep exits with 0 when it finds a line, and MegaLinter reads 0 as success: the script reverses it.
+    # It prints "path:line: [hackathon-todo] text" for each line, then exits with 1 when it printed one.
+    cli_lint_extra_args:
+      - "-c"
+      - 'found=$(grep -nH -e "HACKATHON-TODO" -- "$@") || exit 0; printf "%s\n" "$found" | sed -E "s/^([^:]+):([0-9]+):/\1:\2: [hackathon-todo] /"; exit 1'
+      - hackathon-grep
+    cli_version_arg_name: "--version"
+    cli_lint_errors_count: regex_count
+    cli_lint_errors_regex: "^.+?:[0-9]+: \\[hackathon-todo\\] "
+    can_output_sarif: true
+    sarif_text_regex: "^(?P<path>.+?):(?P<line>[0-9]+): \\[(?P<rule>[a-z-]+)\\] (?P<message>.+)$"
+    examples:
+      - "grep -nH -e HACKATHON-TODO -- myfile.py"
+    native_install:
+      method: runtime_provided
+      # bash and grep come with the system (Git Bash on Windows)
+      suggest:
+        linux: sudo apt-get install grep bash sed
+        darwin: brew install grep
+        windows: winget install Git.Git
+      platforms:
+        - linux/amd64
+        - linux/arm64
+        - darwin/amd64
+        - darwin/arm64
+        - windows/amd64

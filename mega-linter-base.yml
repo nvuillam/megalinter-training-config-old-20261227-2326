@@ -19,6 +19,10 @@ DISABLE_LINTERS:
 
 SHOW_ELAPSED_TIME: true
 
+# Plugins of the Patchwork repositories, pinned to a commit: HACKATHON_GREP reports each HACKATHON-TODO line
+PLUGINS:
+  - https://raw.githubusercontent.com/nvuillam/megalinter-training-config/35dfcc0600d58124a0c01b8a263f0743207045a2/mega-linter-plugin-hackathon/hackathon.megalinter-descriptor.yml
+
 # Produces the SARIF report that the workflow sends to the Security tab of the repository (Code scanning)
 SARIF_REPORTER: true
 
